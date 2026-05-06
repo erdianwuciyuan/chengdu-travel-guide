@@ -1,0 +1,26 @@
+{
+  "name": "chengdu-travel-guide",
+  "version": "1.0.0",
+  "description": "成都旅游指南 - 全栈 Web 应用",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init": "node seed.js",
+    "build": "npm install"
+  },
+  "keywords": [
+    "chengdu",
+    "travel",
+    "guide",
+    "nodejs",
+    "express"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "axios": "^1.15.2",
+    "better-sqlite3": "^11.7.0",
+    "express": "^4.21.2"
+  }
+}

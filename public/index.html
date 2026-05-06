@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成都旅游指南 - 天府之国，蜀韵悠长</title>
+    <meta name="description" content="探索成都：景点推荐、美食指南、交通贴士，带你领略天府之国的魅力">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-logo">
+            <div class="nav-logo-icon">&#x1F43C;</div>
+            <span class="nav-logo-text">成都旅游指南</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#attractions" class="nav-link active" data-section="attractions">景点推荐</a></li>
+            <li><a href="#food" class="nav-link" data-section="food">美食指南</a></li>
+            <li><a href="#transport" class="nav-link" data-section="transport">交通贴士</a></li>
+        </ul>
+        <a href="/admin.html" class="nav-link nav-admin" target="_blank">后台管理</a>
+    </nav>
+
+    <section class="carousel-section">
+        <div class="carousel" id="mainCarousel">
+            <div class="carousel-slides" id="carouselSlides"></div>
+            <div class="carousel-overlay"></div>
+            <div class="carousel-content" id="carouselContent"></div>
+            <div class="carousel-dots" id="carouselDots"></div>
+            <button class="carousel-arrow prev" id="carouselPrev">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-arrow next" id="carouselNext">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <main>
+        <section class="section" id="attractions">
+            <div class="section-header">
+                <h2 class="section-title">景点推荐</h2>
+                <p class="section-subtitle">探秘天府之国，感受古蜀文化的独特魅力</p>
+            </div>
+            <div class="search-bar">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" id="attractionSearch" placeholder="搜索景点名称..." data-category="attraction">
+                </div>
+            </div>
+            <div class="module-tabs" id="attractionTabs">
+                <button class="module-tab active" data-filter="all">全部</button>
+                <button class="module-tab" data-filter="attraction">景点</button>
+                <button class="module-tab" data-filter="food">美食</button>
+                <button class="module-tab" data-filter="transport">交通</button>
+            </div>
+            <div class="cards-grid" id="attractionCards">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider">
+            <div class="section-divider-line"></div>
+            <div class="section-divider-line"></div>
+            <div class="section-divider-line"></div>
+        </div>
+
+        <section class="section" id="food">
+            <div class="section-header">
+                <h2 class="section-title">美食指南</h2>
+                <p class="section-subtitle">川味百态，舌尖上的成都滋味</p>
+            </div>
+            <div class="search-bar">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" id="foodSearch" placeholder="搜索美食名称..." data-category="food">
+                </div>
+            </div>
+            <div class="module-tabs" id="foodTabs">
+                <button class="module-tab active" data-filter="all">全部</button>
+                <button class="module-tab" data-filter="food">全部美食</button>
+            </div>
+            <div class="cards-grid" id="foodCards">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider">
+            <div class="section-divider-line"></div>
+            <div class="section-divider-line"></div>
+            <div class="section-divider-line"></div>
+        </div>
+
+        <section class="section" id="transport">
+            <div class="section-header">
+                <h2 class="section-title">交通贴士</h2>
+                <p class="section-subtitle">畅行成都，轻松玩转天府之国</p>
+            </div>
+            <div class="search-bar">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" id="transportSearch" placeholder="搜索交通信息..." data-category="transport">
+                </div>
+            </div>
+            <div class="cards-grid" id="transportCards">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <img id="modalImage" src="" alt="">
+                <div class="modal-header-overlay"></div>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-meta">
+                    <div class="modal-meta-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="modalLocation"></span>
+                    </div>
+                    <div class="modal-meta-item">
+                        <i class="fas fa-tag"></i>
+                        <span id="modalCategory"></span>
+                    </div>
+                    <div class="modal-rating">
+                        <span class="rating-stars" id="modalStars"></span>
+                        <span class="rating-value" id="modalRating"></span>
+                    </div>
+                </div>
+                <p class="modal-desc" id="modalDesc"></p>
+            </div>
+        </div>
+    </div>
+
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div class="panda-decoration">&#x1F43C;</div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>关于成都</h4>
+                <p>成都，古称"天府之国"，是四川省省会。这里气候温润、生活悠闲，拥有都江堰、武侯祠、杜甫草堂等历史名胜，也是大熊猫的故乡。火锅、茶馆、麻将构成独特的市井文化。</p>
+            </div>
+            <div class="footer-section">
+                <h4>实用工具</h4>
+                <a href="https://www.dianping.com/chengdu/ch10/g110" target="_blank" rel="noopener" class="footer-link">大众点评 · 成都美食</a>
+                <a href="https://www.qunar.com/" target="_blank" rel="noopener" class="footer-link">携程旅行</a>
+            </div>
+            <div class="footer-section">
+                <h4>实用信息</h4>
+                <p>最佳旅游季节：春秋两季（3-5月、9-11月）</p>
+                <p>建议游玩天数：3-5天</p>
+                <p>消费水平：中等，人均80-150元/天</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 成都旅游指南 | 用热爱丈量每一座城</p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="/js/carousel.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
