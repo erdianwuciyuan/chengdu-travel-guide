@@ -1,12 +1,8 @@
 const path = require('path');
 const fs = require('fs');
 
-const isGlitch = !!process.env.PROJECT_DIR;
 const useTurso = !!process.env.TURSO_DATABASE_URL;
-
-const DATA_DIR = isGlitch
-    ? path.join(process.env.PROJECT_DIR, '.data')
-    : path.join(__dirname, 'data');
+const DATA_DIR = path.join(__dirname, 'data');
 const DB_PATH = path.join(DATA_DIR, 'chengdu.db');
 
 let db = null;
@@ -55,7 +51,6 @@ if (useTurso) {
 console.log('表创建成功，正在插入种子数据...');
 
 const seedData = [
-    // 景点推荐
     {
         name: '宽窄巷子',
         description: '宽窄巷子是成都最具代表性的历史文化街区，由宽巷子、窄巷子、井巷子三条平行排列的老街组成。这里保存着明清时期的川西民居建筑风格，青砖灰瓦、四合院门楼，尽显古蜀韵味。巷内汇聚了众多特色小吃、茶馆、文创店铺，是体验老成都生活的绝佳去处。夜晚灯火阑珊时，更有一番风情。',
@@ -112,8 +107,6 @@ const seedData = [
         rating: 4.6,
         location: '成都市都江堰市公园路'
     },
-
-    // 美食指南
     {
         name: '龙抄手（春熙路总店）',
         description: '龙抄手是成都老字号小吃店，创建于1940年代，因创始人姓龙而得名。其抄手（馄饨）皮薄馅嫩、汤鲜味美，红油抄手是招牌，辣而不燥、香气扑鼻。店内还有担担面、赖汤圆、珍珠元子等经典川味小吃，环境古色古香，是体验成都小吃文化的必去之地。',
@@ -154,8 +147,6 @@ const seedData = [
         rating: 4.2,
         location: '成都市青羊区人民公园内'
     },
-
-    // 交通贴士
     {
         name: '成都双流国际机场大巴',
         description: '双流机场距市中心约16公里，机场大巴线路丰富。1号线至市中心人民南路，票价15元，车程约50分钟；2号线至成都东站，票价12元；夜间线路至火车北站。运营时间约为首班06:00，末班22:00，航班高峰期滚动发车。T2航站楼到达后，可在3号门外乘坐。',

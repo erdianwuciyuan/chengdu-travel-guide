@@ -1,12 +1,8 @@
 const path = require('path');
 const fs = require('fs');
 
-const isGlitch = !!process.env.PROJECT_DIR;
 const useTurso = !!process.env.TURSO_DATABASE_URL;
-
-const DATA_DIR = isGlitch
-    ? path.join(process.env.PROJECT_DIR, '.data')
-    : path.join(__dirname, 'data');
+const DATA_DIR = path.join(__dirname, 'data');
 const DB_PATH = path.join(DATA_DIR, 'chengdu.db');
 
 let db = null;
@@ -185,7 +181,6 @@ module.exports = {
     db,
     client,
     useTurso,
-    isGlitch,
     initTable,
     getAllAttractions,
     getAttractionById,
